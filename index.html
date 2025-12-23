@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Image Clicker</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: #f0f0f0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        #instructions {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        img {
+            position: absolute;
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            img {
+                max-width: 100px;
+                max-height: 100px;
+            }
+        }
+        @media (max-width: 480px) {
+            img {
+                max-width: 80px;
+                max-height: 80px;
+            }
+            #instructions {
+                padding: 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="instructions">
+        <p>Click anywhere on the screen to make your custom image appear randomly!</p>
+    </div>
+
+    <script>
+        // Array of your custom image URLs or paths
+        // Replace these with your own image URLs (e.g., from a hosting site) or local paths if running locally
+        const images = [
+            'our.jpeg',
+            '1.jpeg',
+            '2.jpeg',  
+            '3.jpeg',
+            '4.jpeg',
+            '5.jpeg',
+            '6.jpeg',
+            '7.jpeg',
+            '8.jpeg',
+            '9.jpeg',
+            '10.jpeg',
+            '11.jpeg',
+            '12.jpeg',
+            '13.jpeg',
+            '14.jpeg',
+            '15.jpeg',
+            '16.jpeg',
+            '17.jpeg',
+            // Add more as needed, e.g., 'path/to/your/image.jpg' or 'https://example.com/yourimage.png'
+        ];
+
+        document.addEventListener('click', function(e) {
+            // Remove instructions after first click
+            const instructions = document.getElementById('instructions');
+            if (instructions) {
+                instructions.remove();
+            }
+
+            // Create a new image element
+            const img = document.createElement('img');
+            // Randomly select from your custom images array
+            img.src = images[Math.floor(Math.random() * images.length)];
+
+            // Position randomly on the screen, accounting for image size
+            const maxX = window.innerWidth - 150; // Adjust for max-width
+            const maxY = window.innerHeight - 150;
+            img.style.left = Math.random() * maxX + 'px';
+            img.style.top = Math.random() * maxY + 'px';
+
+            // Append to body
+            document.body.appendChild(img);
+        });
+    </script>
+</body>
+</html>
